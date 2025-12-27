@@ -1,0 +1,58 @@
+{% extends 'base.html' %} 
+{% block register %}
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Register</title>
+<!-- Bootstrap CSS -->
+<link href="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" rel="stylesheet">
+<style>
+    .register-form {
+        width: 40%;
+        margin: 0 auto;
+        padding: 5px;
+        border: 1px solid #ccc;
+        border-radius: 10px;
+        background-color: #f9f9f9;
+    }
+    .text-center{
+        color: #e4435e;
+    }
+</style>
+
+
+    {% if  form.errors not in messages %}
+    {% for msg in messages %}
+    <div class="alert alert-primary" role="alert">
+        {{msg}}
+    </div>
+
+    {% endfor %}
+    {% endif %}
+  
+<div class="container mt-5">
+    <h1 class="text-center">NewsSphere</h1>
+    <h2 class="text-center" style="color: #5707a1;">Contact</h2>
+    <form class="register-form" action="#">
+        {% csrf_token %}
+        <div class="form-group">
+            
+            <input type="text" class="form-control" name = "username" id="id_username" placeholder="newssphere@gmail.com">
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-block">Submit</button>
+
+    </form>
+    <br/><br/><br/><br/>
+    <br/><br/><br/><br/>
+    
+</div>
+
+<!-- Bootstrap JS and dependencies -->
+<script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.9.2/dist/umd/popper.min.js"></script>
+<script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+
+
+
+
+{% endblock %}
